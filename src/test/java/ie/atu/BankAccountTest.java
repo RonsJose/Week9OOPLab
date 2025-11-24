@@ -60,12 +60,21 @@ public class BankAccountTest {
         assertEquals(90,account.withdraw(10));
     }
 
-    //Test withdraw fail
+    //Test withdraw fail for numbers < 0
     @Test
     void withdrawFail()
     {
         new BankAccount("ACC12345","Rons",100);
-        Exception es = assertThrows(IllegalArgumentException.class, ()-> account.withdraw(-10));
+        Exception es = assertThrows(IllegalArgumentException.class, ()-> account.withdraw(-100));
         assertEquals("Withdrawal must be greater than 0.",es.getMessage());
+    }
+
+    //Test withdraw fail for numbers > balance
+    @Test
+    void withdrawFailMaxNum()
+    {
+        new BankAccount("ACC12345","Rons",100);
+        Exception es = assertThrows(IllegalArgumentException.class, ()-> account.withdraw(110));
+        assertEquals("Withdrawal must be less than or equal to balance.",es.getMessage());
     }
 }
