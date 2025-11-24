@@ -47,4 +47,18 @@ public class BankAccountTest {
         assertEquals("Deposit must be greater than 0.",es.getMessage());
     }
 
+    @Test
+    void withdrawSuccess()
+    {
+        account = new BankAccount("ACC12345","Rons",100);
+        assertEquals(90,account.withdraw(10));
+    }
+
+    @Test
+    void withdrawFail()
+    {
+        new BankAccount("ACC12345","Rons",100);
+        Exception es = assertThrows(IllegalArgumentException.class, ()-> account.withdraw(-10));
+        assertEquals("Withdrawal must be greater than 0.",es.getMessage());
+    }
 }
