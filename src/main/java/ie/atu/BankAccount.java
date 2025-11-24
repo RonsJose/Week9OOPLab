@@ -29,4 +29,11 @@ public class BankAccount {
     public double getBalance() {
         return balance;
     }
+
+    public double deposit(int amount) {
+        if (amount <= 0)
+            throw new IllegalArgumentException("Deposit must be greater than 0.");
+        balance += amount;
+        return balance ;
+    }
 }
