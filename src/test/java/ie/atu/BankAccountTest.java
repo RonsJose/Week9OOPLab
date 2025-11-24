@@ -32,4 +32,19 @@ public class BankAccountTest {
         assertEquals("Balance must be greater than 0.",es.getMessage());
         }
 
+    @Test
+    void depositSuccess()
+    {
+        account = new BankAccount("ACC12345","Rons",100);
+        assertEquals(110,account.deposit(10));
+    }
+
+    @Test
+    void depositFail()
+    {
+        new BankAccount("ACC12345","Rons",100);
+        Exception es = assertThrows(IllegalArgumentException.class, ()-> account.deposit(-10));
+        assertEquals("Deposit must be greater than 0.",es.getMessage());
+    }
+
 }
