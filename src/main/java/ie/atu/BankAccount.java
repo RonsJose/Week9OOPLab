@@ -36,4 +36,11 @@ public class BankAccount {
         balance += amount;
         return balance ;
     }
+
+    public double withdraw(int i) {
+        if (i <= 0)
+            throw new IllegalArgumentException("Withdrawal must be greater than 0.");
+        balance -= i;
+        return balance ;
+    }
 }
